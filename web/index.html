@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>亞東印畫輯 / East Asia Photographic Album: an interactive finding aid</title>
+  <link rel="stylesheet" href="./assets/ol.css">
+  <link rel="stylesheet" href="./map.css">
+  <script defer src="./assets/ol.js"></script>
+  <script defer src="./assets/olms.js"></script>
+  <script defer src="./map.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-title">
+      <h1>亞東印畫輯/ East Asia Photographic Album: an interactive finding aid</h1>
+      <p class="collection-credit">VAULT DS711 .P48, Special Collections and Archives, University of Missouri-Columbia</p>
+    </div>
+    <nav aria-label="Map views"><button id="regional-view">Regional view</button><button id="fit-entries">Fit entries</button></nav>
+  </header>
+  <main>
+    <section class="map-stage" aria-label="Interactive finding-aid map">
+      <div id="map" tabindex="0" aria-label="Map of China and neighbouring regions"></div>
+      <p class="map-legend">Click a marker to view a record. Numbers group nearby entries.</p>
+      <p id="map-notice" class="map-notice" role="status" hidden></p>
+      <section id="popup" class="record-popup" role="dialog" aria-label="Selected photograph" hidden>
+        <header class="popup-toolbar"><span id="group-count"></span><button id="popup-close" aria-label="Close photograph popup">×</button></header>
+        <div id="popup-body" class="record-body"></div>
+        <div class="record-navigation"><button id="previous-record">Previous</button><button id="next-record">Next</button></div>
+        <label id="group-picker-label">Choose an entry in this group<select id="group-picker"></select></label>
+      </section>
+    </section>
+    <aside class="catalogue" aria-labelledby="catalogue-title">
+      <h2 id="catalogue-title">The finding aid</h2>
+      <p id="counts" aria-live="polite">Loading entries…</p>
+      <label for="search">Search entries or locations</label><input id="search" type="search" placeholder="Try Qufu, 上海, or r20">
+      <label for="status-filter">Show</label><select id="status-filter"><option value="all">All entries</option><option value="mapped">Mapped entries</option><option value="unspecified">Unspecified locations</option></select>
+      <p id="shown-count" class="shown-count" aria-live="polite"></p>
+      <ol id="entry-list"></ol>
+      <p class="geography-note">The basemap shows present-day geography. Some points represent a province, river, or general locality rather than the exact photograph site. Open a record’s location details to check.</p>
+    </aside>
+  </main>
+  <footer class="project-footer">
+    <div class="footer-grid">
+      <section aria-labelledby="credits-title">
+        <h2 id="credits-title">Credits and publication details</h2>
+        <p>Identified and initial translation using Google Translate by Marian Toledo Candelaria</p>
+        <p>Updated translations, corrections to the Japanese captions, and historical and linguistic context by Dr. Jingzhou Zhang (School of Information Sciences and Learning Technologies, University of Missouri-Columbia)</p>
+        <dl class="publication-details">
+          <div><dt>Editor</dt><dd>Sakurai, Ichiro</dd></div>
+          <div><dt>Dates</dt><dd>1924–1944</dd></div>
+          <div><dt>Place</dt><dd>Dalian (Liaonin Province), China</dd></div>
+          <div><dt>Publisher</dt><dd>Atō Inga Kyōkai (East Asia Printing Association)</dd></div>
+          <div><dt>OCLC</dt><dd>1483507279</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="volumes-title">
+        <h2 id="volumes-title">Digital volumes</h2>
+        <p>Volumes with dates and links to the Tōyō Bunko East Asian Print Collection digital images:</p>
+        <ul class="volume-links">
+          <li><a href="https://app.toyobunko-lab.jp/s/main/document/b1c8e6cc-512e-eb2e-5023-b0554e73f23f" target="_blank" rel="noopener">Vol. 1, Issues 1–17 (August 1924–December 1925)</a></li>
+          <li><a href="https://app.toyobunko-lab.jp/s/main/document/22ee8de9-ce31-71b3-7c2b-3220916c04b4" target="_blank" rel="noopener">Vol. 2, Issues 18–35 (January 1926–June 1927)</a></li>
+          <li><a href="https://app.toyobunko-lab.jp/s/main/document/1459e8c7-e4a4-d275-8264-b94470941630" target="_blank" rel="noopener">Vol. 3, Issues 36–53 (July 1927–December 1928)</a></li>
+          <li><a href="https://app.toyobunko-lab.jp/s/main/document/d0cd0390-7491-2eee-1c20-3da517531c4d" target="_blank" rel="noopener">Vol. 4, Issues 54–71 (January 1929–June 1930)</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="design-credit">The CSS and popup styling reference <a href="https://mapoflondon.uvic.ca/agas.htm" target="_blank" rel="noopener">MoEML’s Agas Map</a>.</p>
+  </footer>
+  <dialog id="unlocated-dialog" class="record-popup unlocated-dialog" aria-label="Photograph with unspecified location">
+    <header class="popup-toolbar"><span>Unspecified location · no point plotted</span><button id="unlocated-close" aria-label="Close unspecified photograph">×</button></header>
+    <div id="unlocated-body" class="record-body"></div>
+  </dialog>
+</body>
+</html>
